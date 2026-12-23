@@ -4,9 +4,10 @@
 
 The **7DTD-GDK-Mod-Pack** contains the mods needed for the private server, targeting **7 Days To Die V3.5.0 B16** on Windows. Pack versions are separate from each mod's ModInfo version.
 
-1. Open **Releases → Latest** in the pack repository. Download **Update-GDK-Mod-Pack.bat** and **Update-GDK-Mod-Pack.ps1** into the same writable folder (such as Downloads).
-2. **Close the game completely** and run the updater before joining. Double-click **Update-GDK-Mod-Pack.bat** and choose your Steam installation if asked. Wait for each mod to report installed, updated or up to date before starting the game. Every player needs the same ServerEvents version as the server. Use the same BAT for future updates.
-3. **Start the game with EasyAntiCheat (EAC) turned off** before joining. The server runs with EAC off. Use the game's start option without EAC or turn EAC off in the launcher settings.
+1. From **Goddak/7DTD-GDK-Mod-Pack → Releases → Latest**, download one file, **Update-GDK-Mod-Pack.bat**. You can save it in any folder and rename it as long as it keeps the `.bat` extension. It fetches the current updater every time it runs, so you need internet access.
+2. **Close the game completely**, then double-click the BAT. Windows may show a warning because the file is unsigned. Check that it came from this repository's Releases page, then select **More info → Run anyway**.
+3. Choose your Steam installation if asked. Wait for each mod to report installed, updated or up to date before starting the game. Every player needs the same ServerEvents version as the server. Use the same BAT for future updates.
+4. **Start the game with EasyAntiCheat (EAC) turned off** before joining. The server runs with EAC off. Use the game's start option without EAC or turn EAC off in the launcher settings.
 
 No administrator rights or credentials are needed. Keep the game closed until the updater exits.
 
@@ -18,24 +19,24 @@ Folders outside the pack are never changed. Previously managed installed mods om
 
 ## Options and logs
 
-```powershell
-.\Update-GDK-Mod-Pack.ps1 -GamePath 'D:\SteamLibrary\steamapps\common\7 Days To Die'
-.\Update-GDK-Mod-Pack.ps1 -Check -NoPause
-.\Update-GDK-Mod-Pack.ps1 -Force -NoPause
-.\Update-GDK-Mod-Pack.ps1 -Version
-.\Update-GDK-Mod-Pack.ps1 -Help
+```bat
+".\Update-GDK-Mod-Pack.bat" -GamePath "D:\SteamLibrary\steamapps\common\7 Days To Die"
+".\Update-GDK-Mod-Pack.bat" -Check
+".\Update-GDK-Mod-Pack.bat" -Force
+".\Update-GDK-Mod-Pack.bat" -Version
+".\Update-GDK-Mod-Pack.bat" -Help
 ```
 
-GamePath contains `7DaysToDie.exe`, not Mods. Discovery uses Steam registry/libraryfolders.vdf/common paths, preferring one installation containing a listed pack mod; multiple matches prompt for a number. Network installs and junction/symlink mod trees are refused. Check reads release metadata and verifies installed files, but downloads no ZIP and writes no game files. If everything matches, a normal run also needs no ZIP download.
+GamePath contains `7DaysToDie.exe`, not Mods. Discovery uses Steam registry/libraryfolders.vdf/common paths, preferring one installation containing a listed pack mod; multiple matches prompt for a number. Discovery skips missing drives. Network installs and junction/symlink mod trees are refused. Check reads release metadata and verifies installed files, but downloads no ZIP and writes no game files. If everything matches, a normal run also needs no ZIP download.
 
-**Update-GDK-Mod-Pack.log** sits beside the script, rotated once at1 MiB. It records per-mod statuses and exit codes without signed URLs; failure diagnostics include file/folder paths and full exception stacks (review before sharing). Help/version print without a log. BAT applies ExecutionPolicy Bypass only to its PowerShell process and pauses before closing.
+Run these commands from Command Prompt. The log is at `%LOCALAPPDATA%\GDK-Mod-Pack\Update-GDK-Mod-Pack.log` and rotates at 1 MiB. It records per-mod statuses and exit codes without signed URLs. Failure diagnostics include file and folder paths and full exception stacks, so review the log before sharing. Help and version print without a log. The BAT applies ExecutionPolicy Bypass only to the PowerShell process that runs the updater and pauses before closing.
 
 | Exit | Meaning |
 |---|---|
 | 0 | Pack ready / mods up to date |
 | 1 | PowerShell startup/parameter error |
 | 2 | Game running at the initial check |
-| 3 | Feed/manifest/download/configuration error |
+| 3 | Updater download failure or feed/manifest/download/configuration error |
 | 4 | Unsafe game/mod path or invalid tracking |
 | 5 | Pack ZIP/hash/size/payload invalid; installed mods unchanged |
 | 6 | Swap/lock failure; changed mods restored, no pack update committed |
@@ -48,8 +49,8 @@ Ordinary failures during swapping roll back all changed mods; starting the game 
 
 Remove `.GDK-Mod-Pack.update.lock` only after confirming no updater is running. Own temporary names are `.GDK-Mod-Pack.stage-*` and `.GDK-Mod-Pack.receipt-*`; inspect/restore the pack before cleaning leftovers. Do not delete `.GDK-Mod-Pack.json` routinely. A hash from the same release checks integrity, not independent publisher authenticity.
 
-Old Update-ServerEvents.ps1/.bat are thin compatibility launchers for the **whole pack**, requiring Update-GDK-Mod-Pack.ps1 beside them. New distributions use the new pair.
+The older Update-ServerEvents.ps1/.bat compatibility launchers still require Update-GDK-Mod-Pack.ps1 beside them.
 
 ## Verification status
 
-Updater 1.2.1 passed 22 updater runs and 4 game-discovery cases on Windows PowerShell 5.1 against local test files.
+The single-file updater passed 9 cases on Windows PowerShell 5.1. The script it downloads (1.2.1) is unchanged and passed 22 updater runs and 4 game-discovery cases.
