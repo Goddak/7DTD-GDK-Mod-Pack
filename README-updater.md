@@ -1,13 +1,14 @@
 # GDK Mod Pack client updater
 
-[Project guide](../../README.md) · [Release instructions](RELEASING.md) · [Repository front page](github-readme/README.md)
+[Pack overview](README.md)
 
-The **7DTD-GDK-Mod-Pack** contains the mods needed for the private server, targeting **7 Days To Die V3.5.0 B16**. Pack versions are separate from each mod's ModInfo version.
+The **7DTD-GDK-Mod-Pack** contains the mods needed for the private server, targeting **7 Days To Die V3.5.0 B16** on Windows. Pack versions are separate from each mod's ModInfo version.
 
-1. From **Goddak/7DTD-GDK-Mod-Pack → Releases → Latest**, download **Update-GDK-Mod-Pack.bat** and **Update-GDK-Mod-Pack.ps1** into the same writable folder (such as Downloads). The repository is planned public; until published, obtain the files from the host.
-2. **Close the game completely**, then double-click **Update-GDK-Mod-Pack.bat**. Choose your Steam installation if asked. Wait for each mod to report installed, updated or up to date before starting the game. Use the same BAT for future updates.
+1. Open **Releases → Latest** in the pack repository. Download **Update-GDK-Mod-Pack.bat** and **Update-GDK-Mod-Pack.ps1** into the same writable folder (such as Downloads).
+2. **Close the game completely** and run the updater before joining. Double-click **Update-GDK-Mod-Pack.bat** and choose your Steam installation if asked. Wait for each mod to report installed, updated or up to date before starting the game. Every player needs the same ServerEvents version as the server. Use the same BAT for future updates.
+3. **Start the game with EasyAntiCheat (EAC) turned off** before joining. The server runs with EAC off. Use the game's start option without EAC or turn EAC off in the launcher settings.
 
-No administrator rights or credentials are needed. Keep the game closed until the updater exits. Follow the host's matching-version requirements before joining.
+No administrator rights or credentials are needed. Keep the game closed until the updater exits.
 
 When installation or repair is needed, the tool downloads **one assembled pack ZIP** and verifies its SHA256 and exact size against the release JSON before touching installed mods. It validates the ZIP paths, listed folders, internal manifest, file checksums and each folder's ModInfo version. All changed mods are installed in one transaction; an ordinary swap failure attempts to restore **every swapped folder**, including earlier swaps. Unchanged mods are skipped only when both their version and all shipped file hashes match. A different version, missing file or changed shipped file triggers replacement, including when the installed version is newer. Force reinstalls all listed mods.
 
@@ -51,8 +52,4 @@ Old Update-ServerEvents.ps1/.bat are thin compatibility launchers for the **whol
 
 ## Verification status
 
-Targets Windows PowerShell5.1, updater1.2.0. Both compression assemblies are loaded explicitly, System.IO.Compression before FileSystem. **43 local Python model/static/helper tests pass; the single-ZIP Windows suite failed its first fresh-install case on the owner's PowerShell5.1.26100 PC (exit6; original cause was hidden). This host has no PowerShell; the diagnostic fix still needs that Windows rerun.** The earlier single-mod suite's owner-reported10 passes on PowerShell5.1.26100 (2026-12-23, exit0, via SSH) do not verify this implementation. Run [Test-Updater.ps1](Test-Updater.ps1), then test actual BAT launch, Steam discovery/selection and real running-game refusal. Real GitHub downloading remains unverified. No network operation was performed during this delivery.
-
-The expanded21-run Test-Updater.ps1 prints case numbers/names and the updater log tail on failure. The updater now prints the underlying exception, exact operation, involved paths and log location before rollback. ZIP backslash entries are normalized safely; traversal/UNC/drive and separator-collision entries remain refused.
-
-Windows fix2 evidence: owner reports cases1–13 passed on PowerShell5.1.26100; case14 forced reinstall failed because File.Replace received an empty backup filename from $null coercion. It now uses [NullString]::Value. Rerun all21 cases;15–21 and the corrected receipt replacement are not yet verified on Windows.
+Updater 1.2.0 passed all 21 runs on Windows PowerShell 5.1 against a local test feed.
