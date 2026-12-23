@@ -52,4 +52,4 @@ Old Update-ServerEvents.ps1/.bat are thin compatibility launchers for the **whol
 
 ## Verification status
 
-Updater 1.2.0 passed all 21 runs on Windows PowerShell 5.1 against a local test feed.
+Updater 1.2.1 passed 22 updater runs and 4 game-discovery cases on Windows PowerShell 5.1 against local test files.
