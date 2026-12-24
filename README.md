@@ -11,11 +11,12 @@ The mods needed to play on the private server, for **7 Days To Die V3.5.0 B16** 
 
 The updater downloads one assembled pack ZIP when needed, verifies its hash and replaces only listed mods needing an update or repair. Pack versions are independent of each mod's version. No admin rights or account credentials are required.
 
-Unrelated mods stay untouched. A previously managed mod dropped from the pack is reported and left installed; ask the host about manual removal. Backups preserve old settings; custom settings are not merged.
+Unrelated mods stay untouched. A previously managed mod dropped from the pack is reported and left installed; ask the host about manual removal. The updater saves previous mod folders and their settings in `GDK-Mod-Pack-Backups`, beside `Mods` in the game folder. Custom settings are not merged.
 
 ## Troubleshooting
 
 - **Game running:** close it completely and retry.
+- **Old mod backups in Mods.** The game can load these as duplicate mods. With the game closed, you can move them outside `Mods` or delete them.
 - **Game not found.** Use `-GamePath` from Command Prompt, as shown below.
 - **Hash or download error.** Ask the host for help. Exit code 3 also covers failure to download the updater.
 - **Failure or rollback error.** Read `%LOCALAPPDATA%\GDK-Mod-Pack\Update-GDK-Mod-Pack.log`. Ordinary swap failures attempt to restore every changed mod. Keep backups and follow the recovery steps in **README-updater.md** after power loss or a rollback error.
